@@ -61,8 +61,7 @@ button,
 .character-switch button,
 .voice-button,
 .web-banner,
-.ai-credit,
-.share-capsule {
+.ai-credit {
   cursor: var(--cursor-pointer);
 }
 
@@ -853,6 +852,7 @@ img {
   }
 }
 
+/* セリフ枠（左の■マークなし） */
 .character-voice {
   position: absolute;
   top: 50%;
@@ -986,7 +986,7 @@ img {
 }
 
 /* =========================
-   OTHERS / ENEMY CARDS
+   OTHERS / ENEMY CARDS（左：全身 / 右：紹介）
 ========================= */
 
 .others-panel {
@@ -998,6 +998,7 @@ img {
   display: block;
 }
 
+/* 見出しを小さく控えめに */
 h4.others-group-title {
   display: flex;
   align-items: center;
@@ -1283,149 +1284,15 @@ footer {
   letter-spacing: 1.5px;
 }
 
-.footer-specs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 24px;
-  max-width: 1040px;
-  margin: 18px auto 0;
-  padding-top: 14px;
-  border-top: 1px solid rgba(49, 93, 112, 0.14);
-  font-size: 12px;
-  letter-spacing: 0.8px;
-  color: var(--text);
-}
-
-.footer-spec-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.footer-spec-label {
-  font-weight: 800;
-  color: var(--blue);
-}
-
 /* =========================
-   FIXED BOTTOM RIGHT DOCK (SHARE + AI CREDIT)
+   FIXED AI CREDIT
 ========================= */
 
-.bottom-right-dock {
+.ai-credit {
   position: fixed;
   z-index: 1500;
   right: 20px;
   bottom: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.share-dock {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.share-capsule {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  border-radius: 999px;
-  border: none;
-  background: linear-gradient(180deg, #ffffff 0%, #c7d5e2 50%, #8fa3b8 100%);
-  box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
-    inset 0 -1.5px 2px rgba(30, 58, 95, 0.45),
-    0 0 12px rgba(30, 144, 255, 0.3),
-    0 5px 14px rgba(15, 45, 82, 0.22);
-  color: #ffffff;
-  text-decoration: none;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.share-capsule:hover {
-  transform: translateY(-2px) scale(1.04);
-  filter: brightness(1.05);
-  box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
-    inset 0 -1.5px 2px rgba(30, 58, 95, 0.45),
-    0 0 18px rgba(30, 144, 255, 0.5),
-    0 7px 18px rgba(15, 45, 82, 0.3);
-}
-
-.share-capsule:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.share-capsule-inner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #4fc3ff 0%,
-    #1e90ff 48%,
-    #0c63d4 52%,
-    #1778e8 100%
-  );
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.8),
-    inset 0 -4px 8px rgba(125, 232, 255, 0.5);
-  filter: drop-shadow(0 1px 1px rgba(5, 35, 78, 0.65));
-}
-
-.share-capsule-inner::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 4px;
-  right: 4px;
-  height: 52%;
-  border-radius: 999px 999px 60% 60%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  pointer-events: none;
-}
-
-.copy-toast {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(15, 45, 82, 0.92);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.share-capsule.copied .copy-toast {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.ai-credit {
   display: inline-flex;
   align-items: center;
   padding: 5px;
@@ -1592,27 +1459,11 @@ footer {
   .bonus-layout { gap: 14px; }
   .bonus-side { width: 120px; }
   .bonus-side img { max-height: 100px; }
-  .bottom-meta { margin: 18px auto 0; padding: 10px 10px 0; font-size: 10.5px; }
-  .footer-specs { margin: 14px auto 84px; font-size: 11px; gap: 6px 14px; }
-  .bottom-right-dock { right: 12px; bottom: 12px; gap: 6px; }
-  .share-dock { gap: 4px; }
-  .share-capsule { padding: 3px; }
-  .share-capsule-inner { width: 26px; height: 26px; }
-  .ai-credit { padding: 4px; }
+  .bottom-meta { margin: 18px auto 72px; padding: 10px 10px 0; font-size: 10.5px; }
+  .ai-credit { right: 12px; bottom: 12px; padding: 4px; }
   .ai-credit-inner { padding: 8px 14px; gap: 8px; }
   .ai-credit-title { font-size: 11px; letter-spacing: 0.8px; }
   .palette-swatch { width: 7px; height: 7px; }
-}
-
-@media (max-width: 560px) {
-  .bottom-right-dock {
-    right: 8px;
-    bottom: 8px;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
-  }
-  .footer-specs { margin: 14px auto 96px; }
 }
 
 @media (max-width: 480px) {
@@ -1633,6 +1484,7 @@ footer {
   .character-profile { font-size: 16px; padding: 22px; }
   .story-copy { padding-left: 7%; padding-right: 7%; }
   .story-description { font-size: 16px; }
+  .ai-credit { right: 8px; bottom: 8px; }
 }
 
 /* =========================
@@ -1768,23 +1620,24 @@ footer {
       <p class="section-subtitle">A TALE BETWEEN DREAM AND REALITY</p>
 
       <h3 class="story-lead">
-        ―夢は誰かの願いから生まれ、誰かの絶望で歪む。
+        これは、夢の中で出会う物語。
       </h3>
 
       <div class="story-description">
 
         <p>
-          夢の世界「ストラナグレズ」で、悪夢に蝕まれた人々を救う旅が始まる。
+          目を覚ませば消えてしまう景色。<br>
+          もう二度と会えないはずの誰か。
         </p>
 
         <p>
-          仲間と出会い、各地を巡るその先で待つのは、<br>
-          この国の創造主・ソムニアと、彼女を利用している悪夢の存在。
+          それでも、忘れたくない記憶がある。<br>
+          失くしたくない想いがある。
         </p>
 
         <p>
           その先に待つものが希望なのか、<br>
-          それとも終わりなのか。
+          それとも終わりなのかは、まだ誰にもわからない。
         </p>
 
       </div>
@@ -2079,78 +1932,21 @@ footer {
     </div>
   </div>
 
-  <div class="footer-specs" aria-label="作品概要">
-    <span class="footer-spec-item"><span class="footer-spec-label">■タイトル</span> ストラナグレズ</span>
-    <span class="footer-spec-item"><span class="footer-spec-label">■ジャンル</span> ターン制バトルRPG</span>
-    <span class="footer-spec-item"><span class="footer-spec-label">■ターゲット</span> 10代後半〜20代</span>
-    <span class="footer-spec-item"><span class="footer-spec-label">■プラットフォーム</span> スマートフォンアプリ</span>
-  </div>
-
 </footer>
 
-<!-- FIXED BOTTOM RIGHT DOCK (SHARE + AI CREDIT) -->
+<!-- FIXED AI CREDIT -->
 
-<div class="bottom-right-dock">
-  <div class="share-dock" aria-label="SNSでシェア">
-    <a
-      href="https://twitter.com/intent/tweet?text=STRANAGLEZ%20%7C%20%E5%A4%A2%E3%81%A8%E7%8F%BE%E5%AE%9F%E3%81%AE%E5%A2%83%E7%95%8C%E3%82%92%E8%A5%B2%E3%81%8F%E7%89%A9%E8%AA%9E&url=https%3A%2F%2F426shake.github.io%2Fstranaglez%2F"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="share-capsule"
-      aria-label="Xでシェア"
-      title="Xでシェア"
-    >
-      <span class="share-capsule-inner">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-      </span>
-    </a>
-
-    <a
-      href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2F426shake.github.io%2Fstranaglez%2F"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="share-capsule"
-      aria-label="LINEでシェア"
-      title="LINEでシェア"
-    >
-      <span class="share-capsule-inner">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.91c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M12 2C6.477 2 2 5.795 2 10.47c0 4.18 3.564 7.676 8.38 8.358.326.071.77.216.882.496.101.256.066.657.032.918-.07.518-.323 2.003-.365 2.433-.071.737.333.725.7.48 2.873-1.921 5.485-4.485 7.487-7.68C20.67 13.06 22 11.455 22 10.47 22 5.795 17.523 2 12 2"/>
-        </svg>
-      </span>
-    </a>
-
-    <button
-      type="button"
-      class="share-capsule share-copy-btn"
-      id="copyUrlButton"
-      aria-label="URLをコピー"
-      title="URLをコピー"
-    >
-      <span class="share-capsule-inner">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-        </svg>
-        <span class="copy-toast" id="copyToast" role="status" aria-live="polite">COPIED!</span>
-      </span>
-    </button>
-  </div>
-
-  <div class="ai-credit">
-    <div class="ai-credit-inner">
-      <div class="ai-credit-title">
-        AIを活用して制作しています
-      </div>
-      <div class="ai-palette" aria-hidden="true">
-        <span class="palette-swatch" style="background:#F0F8FF;"></span>
-        <span class="palette-swatch" style="background:#87CEFA;"></span>
-        <span class="palette-swatch" style="background:#1E90FF;"></span>
-        <span class="palette-swatch" style="background:#9ACD32;"></span>
-        <span class="palette-swatch" style="background:#6B8E23;"></span>
-      </div>
+<div class="ai-credit">
+  <div class="ai-credit-inner">
+    <div class="ai-credit-title">
+      AIを活用して制作しています
+    </div>
+    <div class="ai-palette" aria-hidden="true">
+      <span class="palette-swatch" style="background:#F0F8FF;"></span>
+      <span class="palette-swatch" style="background:#87CEFA;"></span>
+      <span class="palette-swatch" style="background:#1E90FF;"></span>
+      <span class="palette-swatch" style="background:#9ACD32;"></span>
+      <span class="palette-swatch" style="background:#6B8E23;"></span>
     </div>
   </div>
 </div>
@@ -2569,19 +2365,6 @@ const characters = [
 
 ];
 
-/* =========================
-   PRELOAD CHARACTER IMAGES
-========================= */
-
-const preloadedCharacterImages = {};
-characters.forEach(char => {
-  if (char.image) {
-    const img = new Image();
-    img.src = char.image;
-    preloadedCharacterImages[char.image] = img;
-  }
-});
-
 
 /* =========================
    CHARACTER ELEMENTS
@@ -2683,6 +2466,8 @@ function changeCharacter(index) {
     updateVoiceButton(currentAudio.dataset.unavailable === "true" ? "unavailable" : "idle");
     voiceButton.style.display = "inline-flex";
 
+    characterImage.src = character.image;
+    characterImage.alt = character.name;
     characterName.textContent = character.name;
     characterEnglish.textContent = character.english;
     characterTagline.textContent = character.tagline;
@@ -2690,20 +2475,7 @@ function changeCharacter(index) {
     characterProfile.textContent = character.profile;
     characterVoice.textContent = character.voice;
 
-    characterImage.style.opacity = "0";
-    characterImage.alt = character.name;
-    characterImage.src = character.image;
-
-    const showNewCharacter = () => {
-      characterImage.style.opacity = "";
-      restartCharacterAppearAnimation();
-    };
-
-    if (characterImage.complete) {
-      showNewCharacter();
-    } else {
-      characterImage.onload = showNewCharacter;
-    }
+    restartCharacterAppearAnimation();
   }
 
   characterButtons.forEach((button, i) => {
@@ -2955,48 +2727,6 @@ cinematicObserver.observe(
 cinematicObserver.observe(
   document.getElementById("bonus")
 );
-
-
-/* =========================
-   SHARE URL COPY
-========================= */
-
-const copyUrlButton = document.getElementById("copyUrlButton");
-
-if (copyUrlButton) {
-  let copyTimer = null;
-
-  copyUrlButton.addEventListener("click", async () => {
-    const shareUrl = window.location.href;
-
-    const showCopied = () => {
-      copyUrlButton.classList.add("copied");
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        copyUrlButton.classList.remove("copied");
-      }, 1800);
-    };
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(shareUrl);
-      } else {
-        const tempInput = document.createElement("input");
-        tempInput.value = shareUrl;
-        tempInput.setAttribute("readonly", "");
-        tempInput.style.position = "absolute";
-        tempInput.style.left = "-9999px";
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-      }
-      showCopied();
-    } catch (err) {
-      console.warn("URLのコピーに失敗しました:", err);
-    }
-  });
-}
 
 </script>
 
